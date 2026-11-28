@@ -1,0 +1,21 @@
+{
+  "name": "sample-todo-webapps_20261128",
+  "version": "1.0.0",
+  "description": "A personal Todo web app built with Express, EJS, and SQLite.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://localhost:26831/yu-p-g/sample-todo-webapps_20261128"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

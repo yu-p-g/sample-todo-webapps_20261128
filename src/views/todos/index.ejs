@@ -55,9 +55,9 @@
       <div class="filter-controls">
         <span class="filter-label">Filter by priority:</span>
         <div class="filter-buttons">
-          <a href="/" class="filter-button <%= currentFilter === 'all' ? 'active' : '' %>">All</a>
+          <a href="/" class="filter-button <%= currentFilter === 'all' ? 'active' : '' %>" aria-current="<%= currentFilter === 'all' ? 'true' : 'false' %>">All</a>
           <% priorities.forEach((priority) => { %>
-            <a href="/?priority=<%= priority %>" class="filter-button <%= currentFilter === priority ? 'active' : '' %>">
+            <a href="/?priority=<%= priority %>" class="filter-button <%= currentFilter === priority ? 'active' : '' %>" aria-current="<%= currentFilter === priority ? 'true' : 'false' %>">
               <span class="priority priority-<%= priority %>"><%= priority[0].toUpperCase() + priority.slice(1) %></span>
             </a>
           <% }) %>

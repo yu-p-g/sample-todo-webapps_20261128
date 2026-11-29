@@ -51,6 +51,19 @@
         <h2 id="tasks-heading">Tasks</h2>
         <span class="count"><%= todos.length %></span>
       </div>
+      
+      <div class="filter-controls">
+        <span class="filter-label">Filter by priority:</span>
+        <div class="filter-buttons">
+          <a href="/" class="filter-button <%= currentFilter === 'all' ? 'active' : '' %>" aria-current="<%= currentFilter === 'all' ? 'true' : 'false' %>">All</a>
+          <% priorities.forEach((priority) => { %>
+            <a href="/?priority=<%= priority %>" class="filter-button <%= currentFilter === priority ? 'active' : '' %>" aria-current="<%= currentFilter === priority ? 'true' : 'false' %>">
+              <span class="priority priority-<%= priority %>"><%= priority[0].toUpperCase() + priority.slice(1) %></span>
+            </a>
+          <% }) %>
+        </div>
+      </div>
+
       <% if (!todos.length) { %>
         <p class="empty-state">No tasks yet. Add one above to get started.</p>
       <% } %>

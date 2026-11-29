@@ -6,18 +6,32 @@ class TodoController {
   }
 
   index = (req, res) => {
-    const todos = this.database.prepare(`
+    const filter = req.query.priority || 'all';
+    let query = `
       SELECT * FROM todos
+      WHERE 1=1
+    `;
+
+    if (filter !== 'all' && priorities.includes(filter)) {
+      query += ` AND priority = ?`;
+    }
+
+    query += `
       ORDER BY deadline IS NULL, deadline ASC,
         CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
         id DESC
-    `).all();
+    `;
+
+    const todos = filter !== 'all' && priorities.includes(filter)
+      ? this.database.prepare(query).all(filter)
+      : this.database.prepare(query).all();
 
     res.render('todos/index', {
       todos,
       errors: [],
       form: { title: '', content: '', deadline: '', priority: 'medium' },
-      priorities
+      priorities,
+      currentFilter: filter
     });
   };
 
@@ -115,13 +129,20 @@ class TodoController {
   }
 
   renderIndex(res, form, errors, status) {
-    const todos = this.database.prepare(`
+    const filter = 'all';
+    let query = `
       SELECT * FROM todos
+      WHERE 1=1
+    `;
+
+    query += `
       ORDER BY deadline IS NULL, deadline ASC,
         CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
         id DESC
-    `).all();
-    res.status(status).render('todos/index', { todos, form, errors, priorities });
+    `;
+
+    const todos = this.database.prepare(query).all();
+    res.status(status).render('todos/index', { todos, form, errors, priorities, currentFilter: filter });
   }
 }
 

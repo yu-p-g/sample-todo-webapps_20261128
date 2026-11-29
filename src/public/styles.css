@@ -139,6 +139,59 @@ form > button {
   gap: 0.7rem;
 }
 
+.filter-controls {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8fafb;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.filter-label {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: #68758a;
+  white-space: nowrap;
+}
+
+.filter-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.1rem;
+  border: 1px solid #d5deeb;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  background: #fff;
+  color: #40516b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-button:hover {
+  border-color: #527ac1;
+  color: #527ac1;
+}
+
+.filter-button.active {
+  border-color: #416cba;
+  background: #416cba;
+  color: #fff;
+}
+
 .count {
   display: grid;
   width: 1.7rem;
